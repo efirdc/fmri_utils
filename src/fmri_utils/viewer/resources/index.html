@@ -1085,7 +1085,8 @@
       // way round: the feature is kept if the subject has it under any variant.
       var has = function (id) { return subjectMaps().some(function (m) { return m.feature === id; }); };
       if (!has(state.feature)) {
-        var first = state.endpoint.features.map(function (f) { return f.id; }).filter(has)[0];
+        var first = has(defaultFeature(state.endpoint)) ? defaultFeature(state.endpoint)
+          : state.endpoint.features.map(function (f) { return f.id; }).filter(has)[0];
         if (first !== undefined) state.feature = first;
       }
       resolveVariant();
@@ -9251,6 +9252,12 @@
     return control && control.kind === "toggle" ? control : null;
   }
 
+  // The feature an endpoint opens on: its default_feature when it has one, else its first.
+  function defaultFeature(endpoint) {
+    var ids = (endpoint.features || []).map(function (f) { return f.id; });
+    return ids.indexOf(endpoint.default_feature) >= 0 ? endpoint.default_feature : (ids.length ? ids[0] : "");
+  }
+
   function selectEndpoint(endpoint) {
     var before = state.endpoint ? currentRange() : null;
     // A toggle with the same name keeps its setting from one endpoint to the
@@ -9265,7 +9272,7 @@
     // (2D on one event endpoint stays 2D on the next); else the first.
     state.feature = pendingFeature !== null && featureIds.indexOf(pendingFeature) >= 0 ? pendingFeature
       : featureIds.indexOf(previousFeature) >= 0 ? previousFeature
-      : (featureIds.length ? featureIds[0] : "");
+      : defaultFeature(endpoint);
     pendingFeature = null;
     var variantIds = (endpoint.variants || []).map(function (v) { return v.id; });
     state.variant = pendingVariant !== null && variantIds.indexOf(pendingVariant) >= 0
@@ -10000,7 +10007,7 @@
     put("r", state.report.id);
     put("e", state.endpoint.id);
     var features = state.endpoint.features;
-    if (state.feature && (!features.length || features[0].id !== state.feature)) put("f", state.feature);
+    if (state.feature && (!features.length || defaultFeature(state.endpoint) !== state.feature)) put("f", state.feature);
     var variants = state.endpoint.variants || [];
     if (variants.length && state.variant && variants[0].id !== state.variant) put("vr", state.variant);
     if (state.subject !== state.endpoint.subjects[0]) put("s", state.subject);
@@ -10126,6 +10133,16 @@
     if (!hash) return false;
     var p;
     try { p = new URLSearchParams(hash); } catch (ignored) { return false; }
+    // manifest.aliases maps the report/endpoint (or report) and feature ids of an older layout onto this one,
+    // so links made before a reorganisation still open what they showed.
+    var aliases = state.manifest.aliases || {};
+    var moved = (aliases.endpoints || {})[p.get("r") + "/" + p.get("e")] || (aliases.endpoints || {})[p.get("r")];
+    if (moved) {
+      p.set("r", moved.r);
+      p.set("e", moved.e);
+      if (moved.f && p.get("f") === null) p.set("f", moved.f);
+    }
+    if (p.get("f") !== null && (aliases.features || {})[p.get("f")]) p.set("f", aliases.features[p.get("f")]);
     var report = state.manifest.reports.filter(function (r) { return r.id === p.get("r"); })[0];
     if (!report) return false;
     var endpoint = report.endpoints.filter(function (e) { return e.id === p.get("e"); })[0] ||

@@ -429,6 +429,8 @@ def _build_endpoint(
             out["variant_control"] = {"label": endpoint.variant_label}
     if endpoint.region_stats is not None:
         out["region_stats"] = _region_stats(endpoint.region_stats)
+    if endpoint.default_feature:
+        out["default_feature"] = endpoint.default_feature
     return out
 
 

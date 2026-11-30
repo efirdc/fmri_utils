@@ -307,6 +307,8 @@ class Endpoint:
     # The template its template-space maps are in ("MNI152NLin6Asym"), when it
     # differs from the viewer's (ViewerSpec.template_space).
     template_space: str = ""
+    # The feature the endpoint opens on; empty means its first.
+    default_feature: str = ""
 
 
 @dataclass(frozen=True)
