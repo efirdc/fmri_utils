@@ -202,6 +202,9 @@ class VariantControl:
     tip: str = ""
     keep: bool = False
     unused_tip: str = ""
+    # Ids of controls above this one whose current pick decides which of its options belong at all (a rating
+    # set choosing its ratings): options no variant has with those picks are left out instead of greyed.
+    hide_by: Sequence[str] = ()
 
     @property
     def is_toggle(self) -> bool:

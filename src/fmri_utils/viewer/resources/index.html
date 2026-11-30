@@ -8966,7 +8966,17 @@
         group.appendChild(heading);
         var seg = document.createElement("div");
         seg.className = "seg";
+        // control.hide_by: ids of controls above whose current pick decides which options belong here at all
+        // (a rating set choosing its ratings); options no variant has with those picks are left out, not greyed.
+        var hideBy = control.hide_by || [];
+        var belongs = function (id) {
+          return !hideBy.length || (state.endpoint.variants || []).some(function (variant) {
+            var v = variant.values || {};
+            return v[control.id] === id && hideBy.every(function (other) { return v[other] === values[other]; });
+          });
+        };
         (control.options || []).forEach(function (option) {
+          if (!unused && !belongs(option.id)) return;
           var node = document.createElement("button");
           node.type = "button"; node.textContent = option.label;
           node.setAttribute("data-option", option.id);

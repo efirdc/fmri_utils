@@ -209,6 +209,8 @@ def _variant_control(control) -> dict:
         record["keep"] = True
     if getattr(control, "unused_tip", ""):
         record["unused_tip"] = control.unused_tip
+    if getattr(control, "hide_by", ()):
+        record["hide_by"] = list(control.hide_by)
     if control.is_toggle:
         record.update(kind="toggle", on=control.on, off=control.off)
     else:
