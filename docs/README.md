@@ -24,6 +24,7 @@
 - [Cross-Participant Encoding](cross_participant.md)
 - [Group Inference On Encoding Maps](group_inference.md)
 - [Slide Decks](slides.md)
+- [Report Websites](reports.md)
 
 ## Typical Paths
 

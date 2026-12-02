@@ -55,6 +55,7 @@ Direct links:
 - [Cross-Participant Encoding](docs/cross_participant.md)
 - [Group Inference On Encoding Maps](docs/group_inference.md)
 - [Slide Decks](docs/slides.md)
+- [Report Websites](docs/reports.md)
 
 ## Example Outputs
 

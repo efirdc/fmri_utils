@@ -46,6 +46,7 @@ fmri-story-ratings = "fmri_utils.story_ratings.cli:main"
 fmri-viewer = "fmri_utils.viewer.cli:main"
 fmri-features = "fmri_utils.features.cli:main"
 fmri-slides = "fmri_utils.slides.cli:main"
+fmri-report = "fmri_utils.report.cli:main"
 fmri-ablation = "fmri_utils.ablation:main"
 fmri-cross-participant = "fmri_utils.cross_participant:main"
 fmri-group-inference = "fmri_utils.group_inference:main"
@@ -56,6 +57,7 @@ include-package-data = true
 
 [tool.setuptools.package-data]
 "fmri_utils.viewer" = ["resources/*.html", "resources/regfusion/*"]
+"fmri_utils.report" = ["resources/*.html"]
 "fmri_utils.slides" = ["resources/*.html", "resources/*.js", "resources/*.css", "resources/vendor/*.js", "resources/vendor/katex/*", "resources/vendor/katex/fonts/*"]
 
 [tool.setuptools.packages.find]
