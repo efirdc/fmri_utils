@@ -117,7 +117,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
     def log_message(self, format, *args):
-        if "/api/" in (args[0] if args else ""):
+        # args[0] is the request line for an access log, but an HTTPStatus for send_error (a 404, say).
+        if args and "/api/" in str(args[0]):
             super().log_message(format, *args)
 
     def reply(self, code: int, body: dict) -> None:
